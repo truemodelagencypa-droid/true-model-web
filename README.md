@@ -1,0 +1,157 @@
+# true. model agency — Sitio web oficial
+
+Sitio de una sola página para **true. model agency**, agencia de protocolo, modelos,
+promotoras de marca y Plataforma Video Booth 360° en Panamá. Fundada y dirigida por
+**Alis Vianney Bolaños Peña**.
+
+Está construido con HTML5 semántico, CSS3 y JavaScript vanilla (ES6+), sin frameworks ni
+dependencias de build. Solo necesita un navegador.
+
+---
+
+## 1. Cómo abrir el sitio
+
+1. Abre la carpeta del proyecto en **VS Code**.
+2. Instala la extensión **Live Server** (Ritwick Dey) si aún no la tienes.
+3. Clic derecho sobre `index.html` → **Open with Live Server**.
+4. El sitio se abrirá en `http://127.0.0.1:5500`.
+
+También puedes abrir `index.html` directamente con doble clic, aunque Live Server es
+recomendado para probar el formulario y la carga de imágenes igual que en producción.
+
+### Archivos del proyecto
+
+```
+agencia de protocolo/
+├── index.html          → estructura y contenido de todas las secciones
+├── styles.css          → identidad visual, animaciones y diseño responsivo
+├── app.js              → menú, pestañas, animaciones y envío a WhatsApp
+├── README.md           → este documento
+└── imagenes/           → logotipo y fotografías del sitio
+    ├── logo-true.png
+    ├── hero-gala.jpg
+    ├── fundadora-alis.png
+    ├── protocolo-gala.jpg
+    ├── protocolo-sport.jpg
+    ├── plataforma-360.jpg
+    └── promotoras-ugc.jpg
+```
+
+---
+
+## 2. Cambiar las fotografías por las reales
+
+Cinco de las imágenes actuales son **fotografías de referencia generadas** para maquetar el
+diseño; el retrato de la fundadora (`fundadora-alis.png`) ya es el material real.
+Para publicar con el resto del material real, reemplaza cada archivo dentro de `imagenes/`
+**manteniendo el mismo nombre y extensión**. No hace falta tocar el HTML.
+
+| Archivo | Dónde aparece | Tamaño recomendado | Contenido ideal |
+|---|---|---|---|
+| `hero-gala.jpg` | Portada (Hero) | 2000 × 1100 px | Modelos con vestidos blancos de gala en un evento nocturno |
+| `fundadora-alis.png` | Sección La Fundadora | 1000 × 1250 px (vertical) | Retrato real de Alis Vianney (ya instalado) |
+| `protocolo-gala.jpg` | Pestaña "Gala & Corporativo" | 1600 × 1200 px | Azafatas con uniforme blanco de etiqueta |
+| `protocolo-sport.jpg` | Pestaña "Sport & Outdoor" | 1600 × 1200 px | Staff con conjuntos deportivos blancos |
+| `plataforma-360.jpg` | Sección Plataforma 360° | 1600 × 1200 px | Invitados grabando en la cabina 360° |
+| `promotoras-ugc.jpg` | Sección Promotoras | 1600 × 1200 px | Promotora grabando contenido en una tienda |
+
+Consejos rápidos:
+
+- Usa fotos en formato **JPG** y procura que pesen **menos de 400 KB** para que el sitio cargue rápido.
+- Mantén la proporción indicada para que el recorte (`object-fit: cover`) no corte caras.
+- Si cambias un nombre de archivo, actualízalo también en `index.html` (atributo `src` y `alt`).
+
+### Sobre el logotipo
+
+`imagenes/logo-true.png` es el logotipo oficial recortado y con fondo transparente,
+generado a partir de `imagenes/true_logo-01 2.jpg.jpeg`. En el navbar se muestra a color
+natural y en el pie de página se invierte a blanco por CSS:
+
+```css
+.footer__brand img { filter: brightness(0) invert(1); }
+```
+
+Si prefieres usar tu archivo original con **fondo blanco**:
+
+1. En `index.html`, cambia el `src` de los dos `<img>` del logo por tu archivo.
+2. Añade en `styles.css`: `.brand img, .footer__brand img { mix-blend-mode: multiply; }`
+   y elimina el `filter` del footer.
+
+---
+
+## 3. Cambiar el número de WhatsApp
+
+El número actual es **+507 6467 2336**. Aparece en:
+
+- `app.js` → constante `WHATSAPP_NUMBER = '50764672336'` (mensaje del formulario).
+- `index.html` → enlaces `https://wa.me/50764672336...` (botón flotante, botón "Ver
+  disponibilidad", tarjeta lateral y footer) y enlaces `tel:+50764672336`.
+
+Basta con buscar `50764672336` en ambos archivos y reemplazarlo por el número definitivo
+(sin el signo `+` en los enlaces `wa.me`). También actualiza el texto visible
+`+507 6467 2336` y el `telephone` del bloque de datos estructurados al final de `index.html`.
+
+Los enlaces a Instagram y TikTok en el footer son provisionales: sustitúyelos por los
+perfiles oficiales de la marca.
+
+---
+
+## 4. Respuesta automática de WhatsApp Business
+
+Copia y pega este texto en **WhatsApp Business → Herramientas para la empresa →
+Mensaje de bienvenida**.
+
+> ¡Hola! 👋 Gracias por escribir a *true. model agency*, la agencia de protocolo,
+> modelos y entretenimiento 360° de Panamá.
+>
+> En breve te atiende nuestro equipo. Para darte una cotización precisa, cuéntanos:
+> 1️⃣ Tipo de evento
+> 2️⃣ Fecha y zona (Ciudad de Panamá, Costa del Este, Playas/Coronado o Interior)
+> 3️⃣ Cantidad de modelos o azafatas
+> 4️⃣ ¿Deseas incluir la Plataforma Video Booth 360°?
+>
+> Mientras tanto, puedes ver nuestros servicios aquí: [enlace de tu sitio web]
+>
+> — Alis Vianney Bolaños Peña · Fundadora
+
+**Mensaje de ausencia** (fuera de horario, lun–sáb después de 7:00 p.m. y domingos):
+
+> ¡Gracias por escribir a *true. model agency*! 🌿 Nuestro horario es de lunes a sábado,
+> de 9:00 a.m. a 7:00 p.m. Te responderemos en cuanto abramos. Si tu evento es urgente,
+> déjanos la fecha y la ciudad y lo revisamos primero.
+
+**Respuestas rápidas sugeridas** (atajo `/`):
+
+- `/portafolio` → "Con gusto te comparto nuestro portafolio y paquetes: [enlace]."
+- `/disponibilidad` → "Para confirmar disponibilidad necesito la fecha, la zona y la cantidad de staff."
+- `/360` → "La Plataforma 360° incluye operador, luces LED, videos ilimitados y descarga por QR/AirDrop. ¿Para cuántas horas la necesitas?"
+
+---
+
+## 5. Antes de publicar — lista de verificación
+
+- [ ] Reemplazar las 6 fotos de referencia por material real de la agencia.
+- [ ] Verificar el logotipo en navbar y footer (nítido, sin fondo visible).
+- [ ] Confirmar el número de WhatsApp y el texto visible del teléfono.
+- [ ] Actualizar los enlaces de Instagram y TikTok.
+- [ ] Cambiar el correo `contacto@truemodelagency.com` por el correo real.
+- [ ] Probar el formulario desde un celular: debe abrir WhatsApp con el mensaje completo.
+- [ ] Revisar que el texto del mensaje use el nombre correcto de la fundadora.
+
+### Publicación
+
+El sitio es 100% estático, así que puedes subirlo a **Netlify** (arrastrando la carpeta),
+**Vercel**, **GitHub Pages** o el hosting de tu preferencia. Sube siempre la carpeta
+`imagenes/` junto con los tres archivos principales.
+
+---
+
+## 6. Detalles técnicos
+
+- **Tipografía:** Plus Jakarta Sans (Google Fonts, pesos 300–700).
+- **Paleta:** blanco `#FFFFFF`, blanco hueso `#F7F9FA`, azul pizarra `#8AAEB6`
+  (hover `#6F959E`), gris carbón `#222222` y negro azabache `#0F0F0F`.
+- **Accesibilidad:** navegación por teclado en el menú y las pestañas, textos `alt`
+  descriptivos, etiquetas asociadas a cada campo y respeto por `prefers-reduced-motion`.
+- **Responsivo:** diseño mobile-first probado en anchos de 360 px a 1440 px.
+- **Sin errores de consola:** no se usan librerías externas de JavaScript.
