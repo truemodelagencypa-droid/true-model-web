@@ -26,6 +26,7 @@ agencia de protocolo/
 ├── index.html          → estructura y contenido de todas las secciones
 ├── styles.css          → identidad visual, animaciones y diseño responsivo
 ├── app.js              → menú, pestañas, animaciones y envío a WhatsApp
+├── favicon.ico         → icono de la pestaña del navegador (16, 32 y 48 px)
 ├── README.md           → este documento
 └── imagenes/           → logotipo y fotografías del sitio
     ├── logo-true.png
@@ -34,8 +35,19 @@ agencia de protocolo/
     ├── protocolo-gala.jpg
     ├── protocolo-sport.jpg
     ├── plataforma-360.jpg
-    └── promotoras-ugc.jpg
+    ├── promotoras-ugc.jpg
+    ├── favicon-192.png
+    ├── favicon-512.png
+    ├── apple-touch-icon.png
+    └── og-image.jpg
 ```
+
+El **favicon** (`favicon.ico`, `favicon-192.png`, `favicon-512.png` y
+`apple-touch-icon.png`) y la **tarjeta de enlaces compartidos** (`og-image.jpg`, 1200 × 630)
+se generaron a partir de la "t." del logotipo sobre el azul pizarra de la marca. Si cambias
+el logotipo, conviene regenerarlos para que la pestaña y las vistas previas de WhatsApp
+sigan coincidiendo. Las etiquetas `og:url` y `og:image` usan la URL pública de GitHub Pages;
+si el sitio se publica en otro dominio, actualiza esa base en el `<head>` de `index.html`.
 
 ---
 
