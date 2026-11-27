@@ -24,6 +24,7 @@ recomendado para probar el formulario y la carga de imágenes igual que en produ
 ```
 agencia de protocolo/
 ├── index.html          → estructura y contenido de todas las secciones
+├── politicas.html      → políticas, términos, privacidad y aviso legal (Panamá)
 ├── styles.css          → identidad visual, animaciones y diseño responsivo
 ├── app.js              → menú, pestañas, animaciones y envío a WhatsApp
 ├── favicon.ico         → icono de la pestaña del navegador (16, 32 y 48 px)
@@ -31,11 +32,19 @@ agencia de protocolo/
 └── imagenes/           → logotipo y fotografías del sitio
     ├── logo-true.png
     ├── hero-gala.jpg
-    ├── fundadora-alis.png
+    ├── fundadora-retrato-logo.jpg
+    ├── fundadora-retrato-traje-blanco.jpg
+    ├── mentoria-imagen-posar.jpg
     ├── protocolo-gala.jpg
     ├── protocolo-sport.jpg
-    ├── plataforma-360.jpg
-    ├── promotoras-ugc.jpg
+    ├── plataforma-360-invitadas.jpg
+    ├── plataforma-360-montaje-pelaos.jpg
+    ├── plataforma-360-montaje-changan.jpg
+    ├── promotoras-seco-epic-discoteca.jpg
+    ├── promotoras-seco-epic-barra.jpg
+    ├── promotoras-seco-epic-carpa.jpg
+    ├── promotoras-ecofrog-stand.jpg
+    ├── promotoras-chic-royale-tienda.jpg
     ├── favicon-192.png
     ├── favicon-512.png
     ├── apple-touch-icon.png
@@ -53,19 +62,31 @@ si el sitio se publica en otro dominio, actualiza esa base en el `<head>` de `in
 
 ## 2. Cambiar las fotografías por las reales
 
-Cinco de las imágenes actuales son **fotografías de referencia generadas** para maquetar el
-diseño; el retrato de la fundadora (`fundadora-alis.png`) ya es el material real.
+La web ya usa **material real de la agencia** en la portada de la Plataforma 360° y en la
+sección de Promotoras (cabina en eventos, montajes de marca, stands, barras y tienda), además
+de los dos retratos de la fundadora. Quedan como **fotografías de referencia generadas**
+`hero-gala.jpg`, `protocolo-gala.jpg` y `protocolo-sport.jpg`.
 Para publicar con el resto del material real, reemplaza cada archivo dentro de `imagenes/`
 **manteniendo el mismo nombre y extensión**. No hace falta tocar el HTML.
 
 | Archivo | Dónde aparece | Tamaño recomendado | Contenido ideal |
 |---|---|---|---|
 | `hero-gala.jpg` | Portada (Hero) | 2000 × 1100 px | Modelos con vestidos blancos de gala en un evento nocturno |
-| `fundadora-alis.png` | Sección La Fundadora | 1000 × 1250 px (vertical) | Retrato real de Alis Vianney (ya instalado) |
+| `fundadora-retrato-logo.jpg` | Sección La Fundadora | 900 × 1600 px (vertical) | Alis Vianney de cuerpo entero frente al muro con el logotipo (ya instalado) |
+| `fundadora-retrato-traje-blanco.jpg` | Sección La firma de la casa | 1024 × 1280 px (4:5 vertical) | Alis Vianney sentada, traje sastre blanco (ya instalado) |
 | `protocolo-gala.jpg` | Pestaña "Gala & Corporativo" | 1600 × 1200 px | Azafatas con uniforme blanco de etiqueta |
 | `protocolo-sport.jpg` | Pestaña "Sport & Outdoor" | 1600 × 1200 px | Staff con conjuntos deportivos blancos |
-| `plataforma-360.jpg` | Sección Plataforma 360° | 1600 × 1200 px | Invitados grabando en la cabina 360° |
-| `promotoras-ugc.jpg` | Sección Promotoras | 1600 × 1200 px | Promotora grabando contenido en una tienda |
+| `plataforma-360-invitadas.jpg` | Sección Plataforma 360° (imagen principal) | 960 × 1280 px (vertical) | Invitadas usando la cabina en un evento real (ya instalada) |
+| `plataforma-360-montaje-pelaos.jpg` | Sección Plataforma 360° (collage) | 960 × 1280 px (vertical) | Montaje de la cabina con backdrop de marca (ya instalada) |
+| `plataforma-360-montaje-changan.jpg` | Sección Plataforma 360° (collage) | 960 × 1280 px (vertical) | Cabina instalada en un salón de hotel (ya instalada) |
+| `promotoras-seco-epic-discoteca.jpg` | Sección Promotoras (imagen principal) | 1200 × 1600 px (vertical) | Promotoras con el producto en una activación nocturna (ya instalada) |
+| `promotoras-ecofrog-stand.jpg` | Sección Promotoras (collage) | 1200 × 1600 px (vertical) | Promotora en un stand de feria (ya instalada) |
+| `promotoras-chic-royale-tienda.jpg` | Sección Promotoras (collage) | 1200 × 1600 px (vertical) | Promotora mostrando producto en tienda (ya instalada) |
+| `promotoras-seco-epic-barra.jpg` | Sección Promotoras (collage) | 960 × 1280 px (vertical) | Anfitriona detrás de una barra de marca (ya instalada) |
+| `promotoras-seco-epic-carpa.jpg` | Sección Promotoras (collage) | 1280 × 852 px (horizontal) | Promotora junto a la barra en un evento bajo carpa (ya instalada) |
+
+`plataforma-360.jpg` y `promotoras-ugc.jpg` quedaron como respaldo de las maquetas
+anteriores: la web ya no los usa, puedes borrarlos si no los necesitas.
 
 Consejos rápidos:
 
@@ -103,8 +124,12 @@ Basta con buscar `50764672336` en ambos archivos y reemplazarlo por el número d
 (sin el signo `+` en los enlaces `wa.me`). También actualiza el texto visible
 `+507 6467 2336` y el `telephone` del bloque de datos estructurados al final de `index.html`.
 
-Los enlaces a Instagram y TikTok en el footer son provisionales: sustitúyelos por los
-perfiles oficiales de la marca.
+El Instagram oficial de la marca es **@trueagencypanama**
+(`https://www.instagram.com/trueagencypanama/`). Aparece en la franja de Instagram de la
+portada, en la sección de Mentoría, en la tarjeta de pre-reserva, en el footer y en los
+datos estructurados. Las métricas de la franja (publicaciones, seguidores y
+visualizaciones) son un corte a noviembre de 2026: actualízalas cuando quieras o quita el
+bloque `.ig__stats` si prefieres no mostrar cifras.
 
 ---
 
@@ -142,10 +167,16 @@ Mensaje de bienvenida**.
 
 ## 5. Antes de publicar — lista de verificación
 
-- [ ] Reemplazar las 6 fotos de referencia por material real de la agencia.
+- [ ] Reemplazar las 3 fotos de referencia que quedan (portada, Protocolo Gala y Protocolo Deportivo).
 - [ ] Verificar el logotipo en navbar y footer (nítido, sin fondo visible).
 - [ ] Confirmar el número de WhatsApp y el texto visible del teléfono.
-- [ ] Actualizar los enlaces de Instagram y TikTok.
+- [ ] Revisar `politicas.html`: montos de depósito, plazos de cancelación y métodos de pago
+      deben coincidir con tu operación real (hay comentarios HTML marcando esos puntos).
+- [ ] Verificar los datos del Aviso de Operación en `politicas.html` si cambias de domicilio
+      o de actividad económica.
+- [ ] Actualizar los años de trayectoria en cada aniversario (11 de septiembre). Hoy el sitio
+      dice **3 años** en tres puntos: la franja del hero y la barra de métricas de `index.html`
+      y la ficha de identificación de `politicas.html`; el `foundingDate` del JSON-LD no cambia.
 - [ ] Cambiar el correo `contacto@truemodelagency.com` por el correo real.
 - [ ] Probar el formulario desde un celular: debe abrir WhatsApp con el mensaje completo.
 - [ ] Revisar que el texto del mensaje use el nombre correcto de la fundadora.

@@ -427,9 +427,9 @@ button { font: inherit; color: inherit; }
   position: relative;
   z-index: 1;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 30%;
   filter: saturate(.96);
 }
 
@@ -773,6 +773,60 @@ button { font: inherit; color: inherit; }
   letter-spacing: .06em;
 }
 
+/* Collage de fotografías reales (360° y promotoras) */
+.shots { display: grid; gap: 12px; }
+.shots__lead { position: relative; }
+.shots__lead img,
+.shots__item img {
+  width: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease);
+}
+.shots__lead img { aspect-ratio: 4 / 5; }
+.shots__lead:hover img { transform: scale(1.02); }
+
+.shots__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.shots__item {
+  position: relative;
+  overflow: hidden;
+}
+.shots__item img { aspect-ratio: 1 / 1; }
+.shots__item:hover img { transform: scale(1.04); }
+
+.shots__lead::after,
+.shots__item::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 46%;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(10, 10, 10, .68), transparent);
+  pointer-events: none;
+}
+
+.shots__cap {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  z-index: 2;
+  font-size: .56rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* El chip de la sección oscura se mueve arriba para no chocar con el pie de foto */
+.shots__lead .media-frame__chip { top: 14px; bottom: auto; }
+
 /* ---------- 10. Pilar 3 · Promotoras ---------- */
 .promo {
   display: grid;
@@ -798,6 +852,110 @@ button { font: inherit; color: inherit; }
   letter-spacing: .2em;
   text-transform: uppercase;
   color: var(--sage-deep);
+}
+
+/* ---------- 10b. La firma de la casa ---------- */
+.sign {
+  position: relative;
+  overflow: hidden;
+  background: var(--sage-soft);
+}
+.sign::before {
+  content: "";
+  position: absolute;
+  top: -150px;
+  right: -130px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(138, 174, 182, .3), transparent 70%);
+  pointer-events: none;
+}
+
+.sign__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: clamp(32px, 6vw, 78px);
+  align-items: center;
+}
+
+.sign__media { position: relative; margin: 0; }
+.sign__media::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  bottom: 36px;
+  left: 14px;
+  border: 1px solid rgba(111, 149, 158, .45);
+}
+.sign__media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #fff;
+}
+.sign__caption {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+.sign__body .section-lead { max-width: 56ch; }
+
+.pledge {
+  margin-top: 30px;
+  border-top: 1px solid rgba(15, 15, 15, .12);
+}
+.pledge__item {
+  display: flex;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(15, 15, 15, .12);
+}
+.pledge__num {
+  flex: 0 0 auto;
+  padding-top: 5px;
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: var(--sage-deep);
+}
+.pledge h3 {
+  font-size: .97rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.pledge p {
+  margin-top: 4px;
+  font-size: .86rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.sign__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+.sign__hint {
+  font-size: .6rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* ---------- 11. Pre-reserva ---------- */
@@ -1204,8 +1362,9 @@ select {
 
 /* ---------- 14. Responsivo ---------- */
 @media (max-width: 1080px) {
-  .nav__links { gap: 16px; }
+  .nav__links { gap: 12px; }
   .nav__links a:not(.btn) { font-size: .74rem; }
+  .nav__cta { margin-left: 14px; padding: 12px 18px; }
   .footer__grid { grid-template-columns: 1.2fr .8fr .9fr; }
 }
 
@@ -1256,6 +1415,7 @@ select {
   }
 
   .founder,
+  .sign__grid,
   .panel,
   .booking__grid,
   .dark__grid,
@@ -1263,7 +1423,8 @@ select {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .founder__media { max-width: 540px; }
+  .founder__media,
+  .sign__media { max-width: 540px; }
   .founder__media::before { right: -12px; bottom: -12px; }
   .founder__badge { left: 12px; bottom: 12px; }
 
@@ -1273,6 +1434,8 @@ select {
   .dark__grid { gap: 44px; }
   .media-frame--dark { max-width: 560px; }
   .media-frame--right { order: -1; }
+  .shots { max-width: 560px; }
+  .shots--promo { order: -1; }
 
   .booking__grid { gap: 28px; }
 
@@ -1294,6 +1457,12 @@ select {
   .metrics { gap: 12px; }
   .metric__label { font-size: .54rem; letter-spacing: .1em; }
 
+  .sign__media { max-width: 100%; }
+  .sign__media::before { top: -10px; right: -10px; bottom: 32px; left: 10px; }
+  .pledge__item { gap: 14px; }
+  .sign__actions { flex-direction: column; align-items: flex-start; }
+  .sign__actions .btn { width: 100%; }
+
   .tabs { display: flex; width: 100%; }
   .tab { flex: 1 1 auto; padding: 12px 14px; font-size: .6rem; }
 
@@ -1307,6 +1476,10 @@ select {
   .dark__actions .btn { width: 100%; }
   .media-frame::before { top: -10px; right: -10px; bottom: 10px; left: 10px; }
   .media-frame--right::before { left: -10px; right: 10px; }
+
+  .shots { max-width: 100%; gap: 8px; }
+  .shots__grid { gap: 8px; }
+  .shots__cap { right: 8px; bottom: 8px; left: 8px; font-size: .5rem; letter-spacing: .1em; }
 
   .form-grid,
   .checks { grid-template-columns: minmax(0, 1fr); }
@@ -1343,4 +1516,459 @@ select {
     transition-duration: .001ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- 16. Franja de Instagram ---------- */
+.ig {
+  padding: clamp(46px, 6vw, 76px) 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.ig__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(28px, 5vw, 62px);
+  align-items: center;
+}
+
+.ig__title {
+  margin: 14px 0 12px;
+  font-size: clamp(1.5rem, 2.9vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.028em;
+  color: var(--charcoal);
+}
+
+.ig__copy {
+  max-width: 52ch;
+  font-size: .95rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.ig__card {
+  padding: clamp(22px, 3vw, 32px);
+  background: var(--charcoal);
+  color: #fff;
+  box-shadow: 0 34px 60px -46px rgba(15, 15, 15, .8);
+}
+
+.ig__handle {
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--sage);
+  overflow-wrap: anywhere;
+}
+
+.ig__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+.ig__stats strong {
+  display: block;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.ig__stats span {
+  display: block;
+  margin-top: 5px;
+  font-size: .54rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .48);
+}
+
+.ig__note {
+  margin-top: 12px;
+  font-size: .64rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .4);
+  text-align: center;
+}
+
+/* ---------- 17. Pilar 4 · Mentoría & Asesoría ---------- */
+.mentor__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(34px, 6vw, 76px);
+  align-items: center;
+}
+
+.mentor__cards {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.mentor__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mentor__num {
+  padding-top: 4px;
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: var(--sage-deep);
+}
+.mentor__card h3 {
+  font-size: .97rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.mentor__card p {
+  margin-top: 4px;
+  font-size: .87rem;
+  font-weight: 300;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.mentor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+.mentor__hint {
+  font-size: .6rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mentor__ig {
+  margin-top: 16px;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.mentor__ig a {
+  font-weight: 600;
+  color: var(--sage-deep);
+  border-bottom: 1px solid rgba(111, 149, 158, .45);
+}
+.mentor__ig a:hover { color: var(--charcoal); }
+
+.mentor__media { position: relative; margin: 0; }
+.mentor__media::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  bottom: 34px;
+  left: 14px;
+  border: 1px solid rgba(111, 149, 158, .45);
+}
+.mentor__media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 16%;
+  background: #fff;
+}
+.mentor__caption {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+/* ---------- 18. Página de políticas ---------- */
+.legal-hero {
+  padding: calc(var(--nav-h) + clamp(48px, 7vw, 84px)) 0 clamp(40px, 5vw, 62px);
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+  font-size: .64rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color .2s;
+}
+.legal-back:hover { color: var(--sage-deep); }
+
+.legal-hero__title {
+  max-width: 22ch;
+  margin: 18px 0 18px;
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  color: var(--charcoal);
+}
+.legal-hero__lead {
+  max-width: 66ch;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--muted);
+}
+.legal-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: .6rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+.legal-hero__meta li { display: inline-flex; align-items: center; gap: 28px; }
+.legal-hero__meta li + li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+.legal__grid {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+.legal__toc {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  max-height: calc(100vh - var(--nav-h) - 48px);
+  padding: 22px 22px 26px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.legal__toc h2 {
+  margin-bottom: 16px;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+.legal__toc ol { display: grid; gap: 9px; }
+.legal__toc a {
+  display: block;
+  font-size: .78rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--muted);
+  transition: color .2s;
+}
+.legal__toc a:hover { color: var(--sage-deep); }
+
+.legal__body { max-width: 76ch; }
+
+.legal__section {
+  padding-top: 34px;
+  margin-top: 34px;
+  border-top: 1px solid var(--line);
+}
+.legal__section:first-of-type { padding-top: 0; margin-top: 0; border-top: 0; }
+
+.legal__section h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--charcoal);
+}
+.legal__section h3 {
+  margin: 24px 0 8px;
+  font-size: .97rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--charcoal);
+}
+
+.legal__body p {
+  font-size: .93rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: #3d4346;
+}
+.legal__body p + p { margin-top: 12px; }
+.legal__body a {
+  color: var(--sage-deep);
+  border-bottom: 1px solid rgba(111, 149, 158, .4);
+}
+.legal__body a:hover { color: var(--charcoal); }
+
+.legal__list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.legal__list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: .93rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: #3d4346;
+}
+.legal__list li::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 6px;
+  height: 1px;
+  background: var(--sage);
+}
+
+.legal__data {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+}
+.legal__data div {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.legal__data div:last-child { border-bottom: 0; }
+.legal__data dt {
+  padding-top: 3px;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+.legal__data dd {
+  margin: 0;
+  font-size: .88rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #3d4346;
+}
+.legal__data dd a { color: var(--sage-deep); }
+
+.legal__table {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+  font-size: .86rem;
+}
+.legal__table th,
+.legal__table td {
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+  font-weight: 300;
+  color: #3d4346;
+}
+.legal__table th {
+  background: var(--ivory);
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.legal__note {
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: var(--sage-soft);
+  border-left: 2px solid var(--sage);
+  font-size: .87rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #2f5459;
+}
+
+.legal__footnote {
+  margin-top: 20px;
+  font-size: .78rem;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .ig__inner,
+  .mentor__grid,
+  .legal__grid { grid-template-columns: minmax(0, 1fr); }
+
+  .mentor__media { order: -1; max-width: 520px; }
+  .legal__toc { position: static; max-height: none; }
+}
+
+@media (max-width: 640px) {
+  .ig { padding: 44px 0; }
+  .ig__stats { gap: 8px; }
+  .ig__stats span { font-size: .48rem; letter-spacing: .06em; }
+
+  .mentor__media { max-width: 100%; }
+  .mentor__media::before { top: -10px; right: -10px; bottom: 30px; left: 10px; }
+  .mentor__actions { flex-direction: column; align-items: stretch; }
+  .mentor__actions .btn { width: 100%; }
+
+  .legal-hero__title { max-width: 100%; }
+  .legal-hero__meta { flex-direction: column; gap: 8px; }
+  .legal-hero__meta li + li::before { display: none; }
+  .legal__data div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .legal__table { font-size: .8rem; }
+  .legal__table th,
+  .legal__table td { padding: 9px 10px; }
+}
+
+/* ------------------------------------------------------------------
+   19. Trayectoria desde 2023 · barra de métricas con cuatro columnas
+   La agencia inició operaciones el 11-09-2023; el dato de años se
+   actualiza a mano en index.html y politicas.html en cada aniversario.
+   ------------------------------------------------------------------ */
+.metrics--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.metrics--four .metric__value { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+.metrics--four .metric__label { line-height: 1.45; }
+
+@media (max-width: 900px) {
+  .metrics--four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+}
+
+@media (max-width: 640px) {
+  .metrics--four { gap: 16px 12px; }
+  .metrics--four .metric__value { font-size: 1.4rem; }
 }
