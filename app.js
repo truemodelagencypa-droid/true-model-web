@@ -184,7 +184,101 @@
     });
   });
 
-  /* ---------- 7. Formulario de pre-reserva → WhatsApp ---------- */
+  /* ---------- 7. Galería / vitrina de fotos ---------- */
+  const gallery = document.getElementById('galeria');
+  const lightbox = document.getElementById('lightbox');
+
+  if (gallery && lightbox) {
+    const items = [...gallery.querySelectorAll('.gal__item')];
+    const filters = [...gallery.querySelectorAll('.gal__filter')];
+    const lbImage = lightbox.querySelector('#lightbox-img');
+    const lbCaption = lightbox.querySelector('#lightbox-cap');
+    const lbCount = lightbox.querySelector('#lightbox-count');
+
+    let visible = items;
+    let current = 0;
+
+    // Pinta la foto que corresponde dentro del visor.
+    const paint = (index) => {
+      const item = visible[index];
+      if (!item) return;
+      const button = item.querySelector('.gal__btn');
+      const image = item.querySelector('img');
+      if (!button || !image) return;
+
+      current = index;
+      lbImage.src = button.dataset.full || image.src;
+      lbImage.alt = image.alt;
+      lbCaption.textContent = button.dataset.cap || '';
+      lbCount.textContent = `${index + 1} / ${visible.length}`;
+    };
+
+    const step = (delta) => {
+      if (!visible.length) return;
+      paint((current + delta + visible.length) % visible.length);
+    };
+
+    const openAt = (item) => {
+      visible = items.filter((entry) => !entry.hidden);
+      const index = visible.indexOf(item);
+      paint(index < 0 ? 0 : index);
+
+      if (typeof lightbox.showModal === 'function') lightbox.showModal();
+      else lightbox.setAttribute('open', '');
+
+      const closeButton = lightbox.querySelector('[data-lb="close"]');
+      if (closeButton) closeButton.focus();
+    };
+
+    items.forEach((item) => {
+      const button = item.querySelector('.gal__btn');
+      if (!button) return;
+      button.addEventListener('click', () => openAt(item));
+    });
+
+    filters.forEach((filter) => {
+      filter.addEventListener('click', () => {
+        const value = filter.dataset.filter;
+
+        filters.forEach((other) => {
+          const active = other === filter;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+
+        items.forEach((item) => {
+          item.hidden = !(value === 'todo' || item.dataset.cat === value);
+        });
+      });
+    });
+
+    lightbox.addEventListener('click', (event) => {
+      const action = event.target.closest('[data-lb]');
+
+      if (action) {
+        if (action.dataset.lb === 'prev') step(-1);
+        if (action.dataset.lb === 'next') step(1);
+        if (action.dataset.lb === 'close') lightbox.close();
+        return;
+      }
+
+      // Clic sobre el fondo del diálogo = cerrar.
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        step(-1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(1);
+      }
+    });
+  }
+
+  /* ---------- 8. Formulario de pre-reserva → WhatsApp ---------- */
   const form = document.getElementById('booking-form');
   if (!form) return;
 
@@ -328,7 +422,7 @@
     }
   });
 
-  /* ---------- 8. Año dinámico del footer ---------- */
+  /* ---------- 9. Año dinámico del footer ---------- */
   document.querySelectorAll('[data-year]').forEach((element) => {
     element.textContent = new Date().getFullYear();
   });

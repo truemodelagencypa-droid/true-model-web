@@ -189,7 +189,139 @@
           <p class="ig__note">Métricas del perfil a noviembre de 2026 · Modelos y azafatas · Panamá City</p>
         </div>
       </div>
+
+      <!-- Vitrina de fotos reales: filtra en el navegador y abre un visor
+           ampliado con teclado. No depende de la API de Instagram. -->
+      <div class="container">
+        <div class="gal" id="galeria">
+          <div class="gal__head reveal">
+            <p class="gal__kicker">Vitrina · fotos de eventos reales</p>
+            <div class="gal__filters" role="group" aria-label="Filtrar la galería por tipo de trabajo">
+              <button class="gal__filter is-active" type="button" data-filter="todo" aria-pressed="true">Todo</button>
+              <button class="gal__filter" type="button" data-filter="360" aria-pressed="false">Plataforma 360°</button>
+              <button class="gal__filter" type="button" data-filter="marcas" aria-pressed="false">Marcas</button>
+              <button class="gal__filter" type="button" data-filter="fundadora" aria-pressed="false">Fundadora</button>
+            </div>
+          </div>
+
+          <ul class="gal__grid reveal">
+            <li class="gal__item" data-cat="360">
+              <button class="gal__btn" type="button" data-full="./imagenes/plataforma-360-invitadas.jpg" data-cap="Invitadas en la 360° · evento privado">
+                <img src="./imagenes/plataforma-360-invitadas.jpg"
+                     alt="Dos invitadas bailando sobre la Plataforma 360° con luces LED durante un evento nocturno"
+                     width="960" height="1280" loading="lazy" decoding="async">
+                <span class="gal__cap">Invitadas en la 360°</span>
+              </button>
+            </li>
+            <li class="gal__item" data-cat="360">
+              <button class="gal__btn" type="button" data-full="./imagenes/plataforma-360-montaje-pelaos.jpg" data-cap="Montaje · Pelao's del Cambio">
+                <img src="./imagenes/plataforma-360-montaje-pelaos.jpg"
+                     alt="Montaje de la Plataforma 360° frente al backdrop de Pelao's del Cambio, con paneles LED"
+                     width="960" height="1280" loading="lazy" decoding="async">
+                <span class="gal__cap">Montaje · Pelao's del Cambio</span>
+              </button>
+            </li>
+            <li class="gal__item" data-cat="360">
+              <button class="gal__btn" type="button" data-full="./imagenes/plataforma-360-montaje-changan.jpg" data-cap="Montaje · Changan Panamá">
+                <img src="./imagenes/plataforma-360-montaje-changan.jpg"
+                     alt="Plataforma 360° instalada en el pasillo de un hotel frente al arco navideño de Changan y Forsa"
+                     width="960" height="1280" loading="lazy" decoding="async">
+                <span class="gal__cap">Montaje · Changan</span>
+              </button>
+            </li>
+            <li class="gal__item" data-cat="marcas">
+              <button class="gal__btn" type="button" data-full="./imagenes/promotoras-seco-epic-discoteca.jpg" data-cap="Seco Epic · activación nocturna">
+                <img src="./imagenes/promotoras-seco-epic-discoteca.jpg"
+                     alt="Dos promotoras de Seco Epic con vestidos negros sosteniendo botellas durante una activación"
+                     width="1200" height="1600" loading="lazy" decoding="async">
+                <span class="gal__cap">Seco Epic · activación</span>
+              </button>
+            </li>
+            <li class="gal__item" data-cat="marcas">
+              <button class="gal__btn" type="button" data-full="./imagenes/promotoras-ecofrog-stand.jpg" data-cap="Ecofrog · stand de feria">
+                <img src="./imagenes/promotoras-ecofrog-stand.jpg"
+                     alt="Promotora de Ecofrog Panamá presentando un producto en su stand de feria"
+                     width="1200" height="1600" loading="lazy" decoding="async">
+                <span class="gal__cap">Ecofrog · stand</span>
+              </button>
+            </li>
+            <li class="gal__item" data-cat="marcas">
+              <button class="gal__btn" type="button" data-full="./imagenes/promotoras-chic-royale-tienda.jpg" data-cap="Chic Royale · contenido en tienda">
+                <img src="./imagenes/promotoras-chic-royale-tienda.jpg"
+                     alt="Promotora de Chic Royale mostrando vasos y termos de la marca dentro de la tienda"
+                     width="1200" height="1600" loading="lazy" decoding="async">
+                <span class="gal__cap">Chic Royale · tienda</span>
+              </button>
+            </li>
+            <li class="gal__item" data-cat="marcas">
+              <button class="gal__btn" type="button" data-full="./imagenes/promotoras-seco-epic-barra.jpg" data-cap="Seco Epic · barra de marca">
+                <img src="./imagenes/promotoras-seco-epic-barra.jpg"
+                     alt="Anfitriona de Seco Epic detrás de la barra de la marca con botellas y coctelera"
+                     width="960" height="1280" loading="lazy" decoding="async">
+                <span class="gal__cap">Seco Epic · barra</span>
+              </button>
+            </li>
+            <li class="gal__item" data-cat="marcas">
+              <button class="gal__btn" type="button" data-full="./imagenes/promotoras-seco-epic-carpa.jpg" data-cap="Seco Epic · evento bajo carpa">
+                <img src="./imagenes/promotoras-seco-epic-carpa.jpg"
+                     alt="Promotora junto a la barra de Seco Epic bajo una carpa durante un evento nocturno"
+                     width="1280" height="852" loading="lazy" decoding="async">
+                <span class="gal__cap">Seco Epic · carpa</span>
+              </button>
+            </li>
+            <li class="gal__item" data-cat="fundadora">
+              <button class="gal__btn" type="button" data-full="./imagenes/fundadora-retrato-logo.jpg" data-cap="Alis Bolaños · muro de la marca">
+                <img src="./imagenes/fundadora-retrato-logo.jpg"
+                     alt="Alis Bolaños de conjunto negro junto al muro con el logotipo de true. model agency"
+                     width="900" height="1600" loading="lazy" decoding="async">
+                <span class="gal__cap">Alis Bolaños · marca</span>
+              </button>
+            </li>
+            <li class="gal__item" data-cat="fundadora">
+              <button class="gal__btn" type="button" data-full="./imagenes/fundadora-retrato-traje-blanco.jpg" data-cap="Alis Bolaños · sesión de estudio">
+                <img src="./imagenes/fundadora-retrato-traje-blanco.jpg"
+                     alt="Alis Bolaños con traje sastre blanco en una sesión de estudio"
+                     width="1024" height="1280" loading="lazy" decoding="async">
+                <span class="gal__cap">Alis Bolaños · estudio</span>
+              </button>
+            </li>
+            <li class="gal__item" data-cat="fundadora">
+              <button class="gal__btn" type="button" data-full="./imagenes/mentoria-imagen-posar.jpg" data-cap="Mentoría 1:1 · sesión de posing">
+                <img src="./imagenes/mentoria-imagen-posar.jpg"
+                     alt="Alis Bolaños posando de conjunto negro frente al muro con el logotipo de la agencia"
+                     width="900" height="1600" loading="lazy" decoding="async">
+                <span class="gal__cap">Mentoría 1:1</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="gal__foot reveal">
+            <p class="gal__note">Estas son fotos de eventos y marcas que ya atendimos. El feed completo, con lo más reciente, se actualiza cada semana en Instagram.</p>
+            <a class="btn btn--dark" href="https://www.instagram.com/trueagencypanama/" target="_blank" rel="noopener noreferrer">Ver el feed completo en Instagram</a>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- Visor ampliado de la galería (diálogo nativo del navegador) -->
+    <dialog class="lightbox" id="lightbox" aria-label="Galería de fotos ampliada">
+      <img class="lightbox__img" id="lightbox-img" src="./imagenes/plataforma-360-invitadas.jpg" alt="" width="960" height="1280">
+      <div class="lightbox__bar">
+        <p class="lightbox__cap" id="lightbox-cap"></p>
+        <div class="lightbox__controls">
+          <button class="lightbox__btn" type="button" data-lb="prev" aria-label="Foto anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <span class="lightbox__count" id="lightbox-count" aria-hidden="true"></span>
+          <button class="lightbox__btn" type="button" data-lb="next" aria-label="Foto siguiente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <button class="lightbox__btn lightbox__btn--close" type="button" data-lb="close" aria-label="Cerrar galería">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
 
     <div id="servicios">
       <!-- ============================================================
@@ -712,6 +844,7 @@
             <li><a href="#promotoras">Promotoras</a></li>
             <li><a href="#mentoria">Mentoría &amp; Asesoría</a></li>
             <li><a href="#web">Sitios web y sistemas</a></li>
+            <li><a href="#galeria">Galería de fotos</a></li>
             <li><a href="#instagram">Instagram</a></li>
             <li><a href="#cotizar">Cotizar</a></li>
             <li><a href="politicas.html">Políticas y términos</a></li>

@@ -200,6 +200,11 @@ El sitio es 100% estático, así que puedes subirlo a **Netlify** (arrastrando l
   descriptivos, etiquetas asociadas a cada campo y respeto por `prefers-reduced-motion`.
 - **Responsivo:** diseño mobile-first probado en anchos de 360 px a 1440 px.
 - **Sin errores de consola:** no se usan librerías externas de JavaScript.
+- **Galería (`#galeria`):** vitrina de fotos dentro de la franja de Instagram, con filtros por
+  tipo de trabajo (360°, marcas, fundadora) y visor ampliado con teclado. Se arma a mano: para
+  sumar una foto, copia un `<li class="gal__item" data-cat="marcas">` completo en `index.html`
+  y ajusta `src`, `alt`, `data-full` y `data-cap`. No usa la API de Instagram ni servicios
+  externos, así que no necesita tokens; el feed en vivo se abre con el botón del final.
 - **Sección web (`#web`):** además de los servicios de eventos, el sitio ofrece creación de
   sitios web y sistemas. Sus botones abren WhatsApp y el correo con un mensaje propio; ese
   texto vive en el `href` de los enlaces dentro del bloque `#web` de `index.html`, así que si
