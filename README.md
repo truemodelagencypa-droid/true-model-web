@@ -46,6 +46,7 @@ agencia de protocolo/
     ├── promotoras-ecofrog-stand.jpg
     ├── promotoras-chic-royale-tienda.jpg
     ├── sitios-web-sistemas.jpg
+    ├── detalle-cocos.jpg
     ├── favicon-192.png
     ├── favicon-512.png
     ├── apple-touch-icon.png
@@ -86,6 +87,7 @@ Para publicar con el resto del material real, reemplaza cada archivo dentro de `
 | `promotoras-seco-epic-barra.jpg` | Sección Promotoras (collage) | 960 × 1280 px (vertical) | Anfitriona detrás de una barra de marca (ya instalada) |
 | `promotoras-seco-epic-carpa.jpg` | Sección Promotoras (collage) | 1280 × 852 px (horizontal) | Promotora junto a la barra en un evento bajo carpa (ya instalada) |
 | `sitios-web-sistemas.jpg` | Sección Sitios web y sistemas | 1392 × 752 px (16:9) | Maqueta de laptop y celular con un sitio de moda en blanco y verde salvia (imagen generada: reemplázala cuando tengas capturas de proyectos reales) |
+| `detalle-cocos.jpg` | Sección Protocolo (complemento) | 1024 × 1024 px (cuadrada) | Coco grabado con un monograma sobre piedra, como muestra del detalle personalizado (imagen generada: reemplázala por una foto de un trabajo real) |
 
 `plataforma-360.jpg` y `promotoras-ugc.jpg` quedaron como respaldo de las maquetas
 anteriores: la web ya no los usa, puedes borrarlos si no los necesitas.
