@@ -198,3 +198,7 @@ El sitio es 100% estático, así que puedes subirlo a **Netlify** (arrastrando l
   descriptivos, etiquetas asociadas a cada campo y respeto por `prefers-reduced-motion`.
 - **Responsivo:** diseño mobile-first probado en anchos de 360 px a 1440 px.
 - **Sin errores de consola:** no se usan librerías externas de JavaScript.
+- **Sección web (`#web`):** además de los servicios de eventos, el sitio ofrece creación de
+  sitios web y sistemas. Sus botones abren WhatsApp y el correo con un mensaje propio; ese
+  texto vive en el `href` de los enlaces dentro del bloque `#web` de `index.html`, así que si
+  cambia el número también hay que actualizarlo ahí (además de lo indicado en el punto 3).
