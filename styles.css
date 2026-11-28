@@ -2010,6 +2010,27 @@ select {
   margin-top: 34px;
 }
 
+.web__aside {
+  display: grid;
+  gap: clamp(20px, 3vw, 28px);
+}
+
+.web__shot { position: relative; margin: 0; }
+.web__shot img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, .14);
+}
+.web__shot-cap {
+  margin-top: 12px;
+  font-size: .56rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .48);
+}
+
 .web__panel {
   padding: clamp(24px, 3vw, 38px);
   border: 1px solid rgba(255, 255, 255, .14);
