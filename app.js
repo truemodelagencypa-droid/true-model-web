@@ -192,7 +192,6 @@
     const items = [...gallery.querySelectorAll('.gal__item')];
     const filters = [...gallery.querySelectorAll('.gal__filter')];
     const lbImage = lightbox.querySelector('#lightbox-img');
-    const lbCaption = lightbox.querySelector('#lightbox-cap');
     const lbCount = lightbox.querySelector('#lightbox-count');
 
     let visible = items;
@@ -209,7 +208,6 @@
       current = index;
       lbImage.src = button.dataset.full || image.src;
       lbImage.alt = image.alt;
-      lbCaption.textContent = button.dataset.cap || '';
       lbCount.textContent = `${index + 1} / ${visible.length}`;
     };
 
@@ -230,10 +228,132 @@
       if (closeButton) closeButton.focus();
     };
 
+    /* Vitrina 3D del celular: la foto del frente a tamaño completo y las
+       vecinas detrás, más chicas, giradas y atenuadas. Avanza sola y
+       también responde a swipe o toque lateral. */
+    const stage = gallery.querySelector('.gal__grid');
+    const phone = window.matchMedia('(max-width: 640px)');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let front = 0;
+    let ring = null;
+    let swipedAt = 0;
+
+    const visibleItems = () => items.filter((item) => !item.hidden);
+    const isRing = () => Boolean(stage && stage.classList.contains('is-coverflow'));
+
+    const paintRing = () => {
+      if (!stage) return;
+      const list = visibleItems();
+      if (!list.length) return;
+
+      const total = list.length;
+      front = ((front % total) + total) % total;
+
+      items.forEach((item) => {
+        item.removeAttribute('data-pos');
+      });
+
+      list.forEach((item, index) => {
+        let offset = index - front;
+        // El camino más corto, para que el anillo gire siempre hacia el mismo lado.
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+        item.dataset.pos = String(Math.max(-3, Math.min(3, offset)));
+      });
+    };
+
+    const stopRing = () => {
+      if (ring) window.clearInterval(ring);
+      ring = null;
+    };
+
+    const startRing = () => {
+      stopRing();
+      if (!isRing() || calm.matches || document.hidden) return;
+      ring = window.setInterval(() => {
+        front += 1;
+        paintRing();
+      }, 4200);
+    };
+
+    const syncRing = () => {
+      if (!stage) return;
+      stage.classList.toggle('is-coverflow', phone.matches);
+
+      if (phone.matches) {
+        paintRing();
+        startRing();
+      } else {
+        stopRing();
+        items.forEach((item) => item.removeAttribute('data-pos'));
+      }
+    };
+
+    if (stage) {
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      stage.addEventListener('pointerdown', (event) => {
+        tracking = true;
+        startX = event.clientX;
+        startY = event.clientY;
+        stopRing();
+      }, { passive: true });
+
+      stage.addEventListener('pointerup', (event) => {
+        if (!tracking) return;
+        tracking = false;
+
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+
+        if (isRing() && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          front += dx < 0 ? 1 : -1;
+          paintRing();
+          swipedAt = Date.now();
+        }
+
+        startRing();
+      });
+
+      stage.addEventListener('pointercancel', () => {
+        tracking = false;
+        startRing();
+      });
+    }
+
+    if ('IntersectionObserver' in window && stage) {
+      new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) startRing();
+        else stopRing();
+      }, { threshold: 0.2 }).observe(stage);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopRing();
+      else startRing();
+    });
+
     items.forEach((item) => {
       const button = item.querySelector('.gal__btn');
       if (!button) return;
-      button.addEventListener('click', () => openAt(item));
+
+      button.addEventListener('click', () => {
+        // Un swipe no debe abrir el visor por accidente.
+        if (isRing() && Date.now() - swipedAt < 400) return;
+
+        // En el carrusel, tocar una foto lateral la trae al frente.
+        if (isRing() && item.dataset.pos && item.dataset.pos !== '0') {
+          front = visibleItems().indexOf(item);
+          paintRing();
+          startRing();
+          return;
+        }
+
+        stopRing();
+        openAt(item);
+      });
     });
 
     filters.forEach((filter) => {
@@ -249,6 +369,12 @@
         items.forEach((item) => {
           item.hidden = !(value === 'todo' || item.dataset.cat === value);
         });
+
+        front = 0;
+        if (isRing()) {
+          paintRing();
+          startRing();
+        }
       });
     });
 
@@ -276,6 +402,10 @@
         step(1);
       }
     });
+
+    lightbox.addEventListener('close', startRing);
+    phone.addEventListener('change', syncRing);
+    syncRing();
   }
 
   /* ---------- 8. Formulario de pre-reserva → WhatsApp ---------- */
