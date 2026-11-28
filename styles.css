@@ -2290,9 +2290,12 @@ select {
   }
   .gal__grid.is-coverflow .gal__item[hidden] { display: none; }
   .gal__grid.is-coverflow .gal__btn {
-    border: 1px solid rgba(34, 34, 34, .12);
-    border-radius: 8px;
-    box-shadow: 0 34px 64px -34px rgba(10, 10, 10, .72);
+    border: 3px solid #fff;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 1px rgba(34, 34, 34, .09),
+      0 3px 10px rgba(10, 10, 10, .07),
+      0 18px 40px -10px rgba(10, 10, 10, .3);
   }
   .gal__grid.is-coverflow .gal__btn img { aspect-ratio: 4 / 5; }
 
