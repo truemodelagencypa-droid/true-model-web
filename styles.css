@@ -2290,6 +2290,8 @@ select {
   }
   .gal__grid.is-coverflow .gal__item[hidden] { display: none; }
   .gal__grid.is-coverflow .gal__btn {
+    border: 1px solid rgba(34, 34, 34, .12);
+    border-radius: 8px;
     box-shadow: 0 34px 64px -34px rgba(10, 10, 10, .72);
   }
   .gal__grid.is-coverflow .gal__btn img { aspect-ratio: 4 / 5; }
