@@ -2,7 +2,7 @@
 
 Sitio de una sola página para **true. model agency**, agencia de protocolo, modelos,
 promotoras de marca y Plataforma Video Booth 360° en Panamá. Fundada y dirigida por
-**Alis Vianney Bolaños Peña**.
+**Alis Bolaños**.
 
 Está construido con HTML5 semántico, CSS3 y JavaScript vanilla (ES6+), sin frameworks ni
 dependencias de build. Solo necesita un navegador.
@@ -72,8 +72,8 @@ Para publicar con el resto del material real, reemplaza cada archivo dentro de `
 | Archivo | Dónde aparece | Tamaño recomendado | Contenido ideal |
 |---|---|---|---|
 | `hero-gala.jpg` | Portada (Hero) | 2000 × 1100 px | Modelos con vestidos blancos de gala en un evento nocturno |
-| `fundadora-retrato-logo.jpg` | Sección La Fundadora | 900 × 1600 px (vertical) | Alis Vianney de cuerpo entero frente al muro con el logotipo (ya instalado) |
-| `fundadora-retrato-traje-blanco.jpg` | Sección La firma de la casa | 1024 × 1280 px (4:5 vertical) | Alis Vianney sentada, traje sastre blanco (ya instalado) |
+| `fundadora-retrato-logo.jpg` | Sección La Fundadora | 900 × 1600 px (vertical) | Alis Bolaños de cuerpo entero frente al muro con el logotipo (ya instalado) |
+| `fundadora-retrato-traje-blanco.jpg` | Sección La firma de la casa | 1024 × 1280 px (4:5 vertical) | Alis Bolaños sentada, traje sastre blanco (ya instalado) |
 | `protocolo-gala.jpg` | Pestaña "Gala & Corporativo" | 1600 × 1200 px | Azafatas con uniforme blanco de etiqueta |
 | `protocolo-sport.jpg` | Pestaña "Sport & Outdoor" | 1600 × 1200 px | Staff con conjuntos deportivos blancos |
 | `plataforma-360-invitadas.jpg` | Sección Plataforma 360° (imagen principal) | 960 × 1280 px (vertical) | Invitadas usando la cabina en un evento real (ya instalada) |
@@ -149,7 +149,7 @@ Mensaje de bienvenida**.
 >
 > Mientras tanto, puedes ver nuestros servicios aquí: [enlace de tu sitio web]
 >
-> — Alis Vianney Bolaños Peña · Fundadora
+> — Alis Bolaños · Fundadora
 
 **Mensaje de ausencia** (fuera de horario, lun–sáb después de 7:00 p.m. y domingos):
 
