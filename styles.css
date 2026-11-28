@@ -1378,8 +1378,14 @@ select {
     position: fixed;
     top: var(--nav-h);
     right: 0;
-    bottom: 0;
     left: 0;
+    /* El navbar usa backdrop-filter, que convierte al header en el bloque
+       contenedor de los hijos con position: fixed. Por eso el panel necesita
+       una altura explícita: con bottom: 0 quedaba con altura cero y el menú
+       se veía cortado al abrirlo en el celular. */
+    bottom: auto;
+    height: calc(100vh - var(--nav-h));
+    height: calc(100dvh - var(--nav-h));
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -1389,6 +1395,7 @@ select {
     background: #fff;
     border-top: 1px solid var(--line);
     overflow-y: auto;
+    overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-10px);
