@@ -46,7 +46,7 @@ agencia de protocolo/
     ├── promotoras-ecofrog-stand.jpg
     ├── promotoras-chic-royale-tienda.jpg
     ├── sitios-web-sistemas.jpg
-    ├── detalle-cocos.jpg
+    ├── personalizado.jpeg
     ├── favicon-192.png
     ├── favicon-512.png
     ├── apple-touch-icon.png
@@ -86,8 +86,8 @@ Para publicar con el resto del material real, reemplaza cada archivo dentro de `
 | `promotoras-chic-royale-tienda.jpg` | Sección Promotoras (collage) | 1200 × 1600 px (vertical) | Promotora mostrando producto en tienda (ya instalada) |
 | `promotoras-seco-epic-barra.jpg` | Sección Promotoras (collage) | 960 × 1280 px (vertical) | Anfitriona detrás de una barra de marca (ya instalada) |
 | `promotoras-seco-epic-carpa.jpg` | Sección Promotoras (collage) | 1280 × 852 px (horizontal) | Promotora junto a la barra en un evento bajo carpa (ya instalada) |
-| `sitios-web-sistemas.jpg` | Sección Sitios web y sistemas | 1392 × 752 px (16:9) | Maqueta de laptop y celular con un sitio de moda en blanco y verde salvia (imagen generada: reemplázala cuando tengas capturas de proyectos reales) |
-| `detalle-cocos.jpg` | Sección Protocolo (complemento) | 1024 × 1024 px (cuadrada) | Coco grabado con un monograma sobre piedra, como muestra del detalle personalizado (imagen generada: reemplázala por una foto de un trabajo real) |
+| `sitios-web-sistemas.jpg` | Sección Sitios web y sistemas | 1392 × 752 px (16:9) | Maqueta de laptop y celular con la portada real de este sitio: versión de escritorio en la laptop y versión móvil en el celular |
+| `personalizado.jpeg` | Sección Protocolo (complemento) | 816 × 1280 px (vertical) | Póster del coco grabado con el logotipo de true. model agency. Se muestra en la tarjeta «Cocos grabados» y se abre en grande en el visor al tocarla |
 
 `plataforma-360.jpg` y `promotoras-ugc.jpg` quedaron como respaldo de las maquetas
 anteriores: la web ya no los usa, puedes borrarlos si no los necesitas.
@@ -184,6 +184,8 @@ Mensaje de bienvenida**.
 - [ ] Cambiar el correo `contacto@truemodelagency.com` por el correo real.
 - [ ] Probar el formulario desde un celular: debe abrir WhatsApp con el mensaje completo.
 - [ ] Revisar que el texto del mensaje use el nombre correcto de la fundadora.
+- [ ] Quitar la decoración de temporada cuando terminen las fiestas (ver «Decoración de
+      temporada» en el punto 6).
 
 ### Publicación
 
@@ -215,3 +217,17 @@ El sitio es 100% estático, así que puedes subirlo a **Netlify** (arrastrando l
   sitios web y sistemas. Sus botones abren WhatsApp y el correo con un mensaje propio; ese
   texto vive en el `href` de los enlaces dentro del bloque `#web` de `index.html`, así que si
   cambia el número también hay que actualizarlo ahí (además de lo indicado en el punto 3).
+- **Foto del coco (`data-zoom`):** la tarjeta «Cocos grabados» de la sección Protocolo abre su
+  foto en el mismo visor de la galería, pero en modo de una sola imagen (sin flechas ni
+  contador). Para que otra foto se abra así, envuelve la imagen en un `<button data-zoom="ruta"
+  data-zoom-alt="descripción">`. El código está en el bloque 7b de `app.js`.
+- **Decoración de temporada (navidad):** guirnalda de luces bajo la barra, esferas colgantes,
+  estrellas doradas en algunos títulos y un saludo en el pie. Es solo adorno: todo lleva
+  `aria-hidden="true"` y no añade texto para lectores de pantalla. Vive en tres lugares:
+  - `index.html` y `politicas.html` → los bloques `.xmas`, `.xmas-lights`, los `<span
+    class="xmas-star">` y la línea `.xmas-greeting` del pie.
+  - `styles.css` → la sección **17. Temporada navideña**, al final del archivo.
+
+  Para quitarla cuando pasen las fiestas, borra esos bloques del HTML y la sección 17 del CSS.
+  Si quieres dejarla más tiempo, cambia solo el texto de `.xmas-tag` en la portada y el de
+  `.xmas-greeting` en el pie de ambas páginas.

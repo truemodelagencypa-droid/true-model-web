@@ -641,7 +641,7 @@ button { font: inherit; color: inherit; }
 /* Complemento discreto · cocos grabados (no compite como pilar) */
 .extra {
   display: grid;
-  grid-template-columns: 116px minmax(0, 1fr) auto;
+  grid-template-columns: clamp(168px, 19vw, 224px) minmax(0, 1fr) auto;
   gap: clamp(18px, 2.6vw, 30px);
   align-items: center;
   margin-top: clamp(20px, 3vw, 30px);
@@ -650,12 +650,40 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line);
 }
 .extra__media { margin: 0; }
-.extra__media img {
+
+/* La foto del coco se abre en el visor ampliado del sitio */
+.extra__btn {
+  position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  cursor: zoom-in;
 }
+.extra__btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .55s var(--ease);
+}
+.extra__btn:hover img { transform: scale(1.03); }
+.extra__hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  transition: color .2s;
+}
+.extra__hint svg { width: 13px; height: 13px; flex: 0 0 13px; }
+.extra__btn:hover .extra__hint,
+.extra__btn:focus-visible .extra__hint { color: var(--charcoal); }
 .extra__body .eyebrow { margin: 0; }
 .extra__body h3 {
   margin: 8px 0 8px;
@@ -673,10 +701,12 @@ button { font: inherit; color: inherit; }
 .extra__cta { white-space: nowrap; }
 
 @media (max-width: 760px) {
+  /* En el celular la foto del coco va arriba y a lo ancho de la tarjeta */
   .extra {
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
+  .extra__media { width: min(100%, 268px); }
   .extra__body h3 { margin: 6px 0; }
   .extra__cta {
     grid-column: 1 / -1;
@@ -2296,6 +2326,11 @@ select {
 .lightbox__btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .lightbox__btn--close { margin-left: 6px; }
 
+/* Foto suelta (cocos grabados): sin flechas ni contador */
+.lightbox.is-single [data-lb="prev"],
+.lightbox.is-single [data-lb="next"],
+.lightbox.is-single .lightbox__count { display: none; }
+
 @media (max-width: 960px) {
   .gal__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -2388,4 +2423,250 @@ select {
 
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   .gal__grid.is-coverflow .gal__item { transition-duration: .01ms; }
+}
+
+/* =========================================================
+   17. Temporada navideña
+   Guirnalda de luces que prenden y apagan bajo la barra,
+   esferas colgantes grandes y estrellas en algunos títulos.
+   Todo decorativo: sin texto nuevo para lectores de pantalla.
+   ========================================================= */
+:root {
+  --gold: #DDBA5E;
+  --gold-strong: #F3DA97;
+  --xmas-red: #B4463C;
+}
+
+/* Hilo dorado luminoso bajo la barra de navegación */
+.nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(221, 186, 94, .95) 18%,
+    rgba(243, 218, 151, 1) 50%,
+    rgba(221, 186, 94, .95) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 16px rgba(221, 186, 94, .55);
+}
+
+/* ---------- Guirnalda de luces (prende y apaga) ---------- */
+.xmas-lights {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  z-index: 58;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 36px;
+  padding: 0 1.5%;
+  pointer-events: none;
+}
+
+/* Cable de la guirnalda */
+.xmas-lights::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0 auto;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(221, 186, 94, .85) 4%,
+    rgba(221, 186, 94, .85) 96%,
+    transparent 100%
+  );
+}
+
+.xmas-lights span {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  margin-top: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px 2px rgba(221, 186, 94, .85), 0 0 22px 4px rgba(221, 186, 94, .35);
+  animation: xmas-blink 2.6s ease-in-out infinite;
+}
+
+.xmas-lights span:nth-child(odd) { margin-top: 22px; }
+.xmas-lights span:nth-child(3n) {
+  background: var(--sage);
+  box-shadow: 0 0 10px 2px rgba(138, 174, 182, .9), 0 0 22px 4px rgba(138, 174, 182, .35);
+  animation-delay: -0.9s;
+}
+.xmas-lights span:nth-child(3n + 2) {
+  background: #FFF6DC;
+  box-shadow: 0 0 12px 3px rgba(255, 246, 220, .9), 0 0 24px 5px rgba(255, 246, 220, .4);
+  animation-delay: -1.7s;
+}
+.xmas-lights span:nth-child(4n) {
+  background: var(--xmas-red);
+  box-shadow: 0 0 10px 2px rgba(180, 70, 60, .85), 0 0 22px 4px rgba(180, 70, 60, .35);
+  animation-delay: -2.2s;
+}
+
+@keyframes xmas-blink {
+  0%, 100% { opacity: .28; transform: scale(.86); }
+  45%      { opacity: 1;   transform: scale(1.1); }
+}
+
+/* ---------- Esferas colgantes grandes ---------- */
+.xmas {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 260px;
+  z-index: 55;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas__orn {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: var(--drop, 130px);
+  background: linear-gradient(180deg, rgba(221, 186, 94, .1), rgba(221, 186, 94, .8));
+  transform-origin: top center;
+  animation: xmas-sway 8s ease-in-out infinite;
+}
+
+.xmas__orn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--size, 18px) / -2);
+  width: var(--size, 18px);
+  height: var(--size, 18px);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 1) 0 16%, transparent 48%),
+    radial-gradient(circle at 50% 50%, var(--ball, var(--sage)) 0 58%, rgba(15, 15, 15, .45) 100%);
+  box-shadow:
+    0 0 16px 1px var(--glow, rgba(138, 174, 182, .6)),
+    0 10px 20px -10px rgba(15, 15, 15, .7);
+}
+
+.xmas__orn:nth-child(1) { left: 4%;  --drop: 126px; --size: 18px; animation-delay: -1.2s; }
+.xmas__orn:nth-child(2) { left: 12%; --drop: 176px; --size: 22px; --ball: var(--gold); --glow: rgba(221, 186, 94, .65); animation-delay: -3.4s; }
+.xmas__orn:nth-child(3) { left: 24%; --drop: 104px; --size: 14px; animation-delay: -5.1s; }
+.xmas__orn:nth-child(4) { left: 58%; --drop: 158px; --size: 20px; --ball: var(--xmas-red); --glow: rgba(180, 70, 60, .6); animation-delay: -2.3s; }
+.xmas__orn:nth-child(5) { left: 76%; --drop: 116px; --size: 16px; --ball: var(--gold); --glow: rgba(221, 186, 94, .65); animation-delay: -6.4s; }
+.xmas__orn:nth-child(6) { left: 93%; --drop: 196px; --size: 24px; --ball: var(--gold); --glow: rgba(221, 186, 94, .7); animation-delay: -4.2s; }
+
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(-2.6deg); }
+  50%      { transform: rotate(2.6deg); }
+}
+
+/* ---------- Estrella dorada para algunos títulos ---------- */
+.xmas-star {
+  display: inline-block;
+  margin-right: .3em;
+  font-size: .5em;
+  line-height: 1;
+  vertical-align: .55em;
+  color: #C4921F;
+  text-shadow: 0 0 14px rgba(221, 186, 94, .85);
+  animation: xmas-twinkle 3.4s ease-in-out infinite;
+}
+.xmas-star--block { display: block; margin: 0 0 10px; vertical-align: 0; font-size: .42em; }
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: .5;  transform: scale(.88) rotate(-8deg); }
+  50%      { opacity: 1;   transform: scale(1.14) rotate(8deg); }
+}
+
+/* ---------- Distintivo de temporada ---------- */
+.xmas-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+  padding: 8px 17px;
+  border: 1px solid rgba(221, 186, 94, .8);
+  border-radius: 999px;
+  background: rgba(15, 15, 15, .38);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #FBEDCB;
+  box-shadow: 0 0 20px -6px rgba(221, 186, 94, .7);
+}
+.xmas-tag__star { color: var(--gold); font-size: .9em; line-height: 1; }
+
+/* Variante sobre fondo claro */
+.xmas-tag--ink {
+  margin: 0 0 18px;
+  border-color: rgba(198, 160, 76, .7);
+  background: #FDF6E4;
+  color: #6E5A1E;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.xmas-tag--ink .xmas-tag__star { color: #B08A2E; }
+
+/* ---------- Saludo en el pie de página ---------- */
+.footer { position: relative; }
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(221, 186, 94, .95) 18%,
+    rgba(243, 218, 151, 1) 50%,
+    rgba(221, 186, 94, .95) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(221, 186, 94, .45);
+}
+
+.xmas-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 0 22px;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--gold-strong);
+}
+.xmas-greeting span { color: rgba(255, 255, 255, .55); letter-spacing: .18em; }
+
+@media (max-width: 760px) {
+  .xmas { height: 180px; }
+  .xmas__orn:nth-child(2),
+  .xmas__orn:nth-child(3),
+  .xmas__orn:nth-child(4),
+  .xmas__orn:nth-child(5) { display: none; }
+  .xmas__orn:nth-child(1) { left: 6%;  --drop: 92px; --size: 14px; }
+  .xmas__orn:nth-child(6) { left: 90%; --drop: 124px; --size: 16px; }
+
+  .xmas-lights span { width: 6px; height: 6px; margin-top: 12px; }
+  .xmas-lights span:nth-child(odd) { margin-top: 18px; }
+  .xmas-lights span:nth-child(n + 11) { display: none; }
+
+  .xmas-tag { font-size: .58rem; letter-spacing: .16em; padding: 7px 13px; }
+  .xmas-star { vertical-align: .45em; }
+  .xmas-greeting { font-size: .58rem; letter-spacing: .16em; }
 }

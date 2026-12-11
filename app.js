@@ -393,6 +393,7 @@
     });
 
     lightbox.addEventListener('keydown', (event) => {
+      if (lightbox.classList.contains('is-single')) return;
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
         step(-1);
@@ -406,6 +407,30 @@
     lightbox.addEventListener('close', startRing);
     phone.addEventListener('change', syncRing);
     syncRing();
+  }
+
+  /* ---------- 7b. Ampliar una foto suelta (cocos grabados) ---------- */
+  // Reutiliza el visor de la galería: una sola imagen, sin flechas ni contador.
+  const zoomButtons = [...document.querySelectorAll('[data-zoom]')];
+  const zoomImage = lightbox ? lightbox.querySelector('#lightbox-img') : null;
+
+  if (lightbox && zoomImage && zoomButtons.length) {
+    const openZoom = (button) => {
+      const image = button.querySelector('img');
+      zoomImage.src = button.dataset.zoom || (image ? image.src : '');
+      zoomImage.alt = button.dataset.zoomAlt || (image ? image.alt : '');
+      lightbox.classList.add('is-single');
+
+      if (typeof lightbox.showModal === 'function') lightbox.showModal();
+      else lightbox.setAttribute('open', '');
+    };
+
+    zoomButtons.forEach((button) => {
+      button.addEventListener('click', () => openZoom(button));
+    });
+
+    // Al cerrar vuelve al modo galería para no dejar las flechas escondidas.
+    lightbox.addEventListener('close', () => lightbox.classList.remove('is-single'));
   }
 
   /* ---------- 8. Formulario de pre-reserva → WhatsApp ---------- */
